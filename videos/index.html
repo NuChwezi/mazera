@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Videos | MAZERA TV</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+	<link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicon_io/apple-touch-icon.png">
+	<link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon_io/favicon-32x32.png">
+	<link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon_io/favicon-16x16.png">
+	<link rel="manifest" href="/assets/images/favicon_io/site.webmanifest">
+</head>
+<body>
+
+  <header class="top-header">
+    <a href="../index.html" class="brand-logo">MAZERA<span>.</span></a>
+  </header>
+
+  <main class="container">
+    <h1 class="page-title">MAZERA TV</h1>
+    <p class="page-subtitle">Official transmissions, live performances, and visual archives.</p>
+
+    <div class="tv-stage">
+      <div class="tv-cabinet">
+        <div class="tv-bezel">
+          <iframe 
+            id="tvContainer" 
+            width="560" 
+            height="315" 
+            src="https://www.youtube.com/embed/videoseries?list=PL9nqA7nxEPgvsKV4OkvqPCZAw0hB6n1tx" 
+            frameborder="0" 
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+            allowfullscreen>
+          </iframe>
+        </div>
+        <div class="tv-controls">
+          <span class="tv-brand"><i class="bi bi-broadcast"></i> MAZERA-VISION</span>
+          <button class="tv-btn" id="fullscreenBtn" type="button">
+            <i class="bi bi-arrows-fullscreen"></i> Full-Screen Mode
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="../assets/theme.js"></script>
+  <script src="../assets/nav.js"></script>
+  <script>
+    const tvIframe = document.getElementById("tvContainer");
+    const fsBtn = document.getElementById("fullscreenBtn");
+
+    fsBtn.addEventListener("click", () => {
+      if (tvIframe.requestFullscreen) {
+        tvIframe.requestFullscreen();
+      } else if (tvIframe.webkitRequestFullscreen) {
+        tvIframe.webkitRequestFullscreen();
+      } else if (tvIframe.msRequestFullscreen) {
+        tvIframe.msRequestFullscreen();
+      }
+    });
+  </script>
+</body>
+</html>

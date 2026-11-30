@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Concerts &amp; Rituals | MAZERA</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+
+	<link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicon_io/apple-touch-icon.png">
+	<link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon_io/favicon-32x32.png">
+	<link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon_io/favicon-16x16.png">
+	<link rel="manifest" href="/assets/images/favicon_io/site.webmanifest">
+</head>
+<body>
+
+  <header class="top-header">
+    <a href="../index.html" class="brand-logo">MAZERA<span>.</span></a>
+  </header>
+
+  <main class="container">
+    <h1 class="page-title">Concerts</h1>
+    <p class="page-subtitle">Live rituals, Kampala showcases, and upcoming hybrid performances.</p>
+
+    <div class="concert-list" id="concerts-list"></div>
+  </main>
+
+  <script src="../assets/theme.js"></script>
+  <script src="../assets/nav.js"></script>
+  <script>
+    /**
+     * Concerts Data Array:
+     * Format: [Title, url_to_image, "HTML-formatted description"]
+     */
+    const CONCERT_ITEMS = [
+      [
+        "DRUMAZERA: Private Gatherings",
+        "https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=800&q=80",
+        `
+          <p><strong>Location:</strong> You Decide Where, We Deliver the Band, anywhere within Uganda</p>
+          <p><strong>Mode:</strong> Full Hybrid <em>DRUMAZERA</em> (Yamaha Synth + Live Ritual Djembe)</p>
+          <p>An extended two-act sonic invocation exploring Ugandan melodic metal foundations:</p>
+          <ul>
+            <li><strong>MODE I:</strong> Solo Djembe acoustic invocation (<em>DRUMA</em> mode)</li>
+            <li><strong>MODE II:</strong> Full melodic metal synthesis &amp; heavy riffs</li>
+          </ul>
+          <p><a href="../contact/index.html">Contact management for press passes &amp; private bookings &rarr;</a></p>
+        `
+      ],
+      [
+        "The Kampala Metal Scene & Parties",
+        "https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=800&q=80",
+        `
+          <p><strong>Location:</strong> In Entebbe / Kampala. Your Stage, Our Band.</p>
+          <p><strong>Featured Performer:</strong> JoJo The Punk</p>
+          <p>A raw, high-energy demonstration of how a single keyboardist and percussionist can command the weight of an entire metal ensemble. Archives and bootleg recordings available via the <a href="https://t.me/mazeraworks" target="_blank" rel="noopener">MAZERA Telegram Museum</a>.</p>
+        `
+      ]
+    ];
+
+    const listEl = document.getElementById("concerts-list");
+
+    CONCERT_ITEMS.forEach(([title, imageUrl, htmlDescription]) => {
+      const entry = document.createElement("article");
+      entry.className = "concert-entry";
+      entry.innerHTML = `
+        <img class="concert-poster" src="${imageUrl}" alt="${title}" loading="lazy" />
+        <div class="concert-details">
+          <h3>${title}</h3>
+          <div class="concert-rich-desc">${htmlDescription}</div>
+        </div>
+      `;
+      listEl.appendChild(entry);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MAZERA | Pioneer Melodic Metal from Uganda</title>
+  <link rel="stylesheet" href="assets/style.css" />
+  <!-- Optional ID3 tag reader for embedded MP3 cover art fallback -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jsmediatags/3.9.5/jsmediatags.min.js"></script>
+
+	<link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicon_io/apple-touch-icon.png">
+	<link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon_io/favicon-32x32.png">
+	<link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon_io/favicon-16x16.png">
+	<link rel="manifest" href="/assets/images/favicon_io/site.webmanifest">
+
+</head>
+<body>
+
+  <header class="top-header">
+    <a href="index.html" class="brand-logo">MAZERA<span>.</span></a>
+  </header>
+
+  <main class="container">
+    <!-- 1. Seasonal Hero Graphic -->
+    <section class="hero-banner">
+      <img id="seasonal-hero-img" src="assets/promo-art-1.jpg" alt="MAZERA Seasonal Promo Art" />
+      <div class="hero-overlay">
+        <span class="hero-tag">Entebbe • Uganda</span>
+        <h1>MAZERA</h1>
+        <p style="color: var(--text-muted); max-width: 600px;">
+          Keyboards talking with African ritual drums. Melodic Metal forged at the Equator.
+        </p>
+      </div>
+    </section>
+
+    <!-- 2. Band Brief & Circular Portrait -->
+    <section class="about-section">
+      <div class="band-circle-frame">
+        <img 
+          src="assets/band-photo.jpg" 
+          onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=600&q=80';"
+          alt="JoJo The Punk - MAZERA" 
+        />
+      </div>
+      <div class="about-text">
+        <h2 style="margin-bottom: 0.85rem;">The Genesis &amp; Mechanics</h2>
+        <p>
+          <strong>MAZERA</strong> is the pioneer melodic metal band from Uganda whose history and works are curated at the online museum on Telegram: 
+          <a href="https://t.me/mazeraworks" target="_blank" rel="noopener">t.me/mazeraworks</a>. 
+          Founded in 2021 by the solo member, <strong>JoJo The Punk</strong>, who went to Kampala one day, bought a brand-new Yamaha keyboard, and embarked on bringing his lifetime dream of performing in a metal band to life.
+        </p>
+        <p>
+          The band sometimes likewise performs in pure-percussion mode using just a single <em>Djembe</em> drum, as the sister band <code>DRUMA</code>, and when the two modes are combined, the result is <strong>DRUMAZERA</strong> with its signature sound of keyboards talking with African ritual drums.
+        </p>
+        <div class="mode-badges">
+          <span class="badge"><i class="bi bi-music-note-beamed"></i> MAZERA (Melodic Metal)</span>
+          <span class="badge"><i class="bi bi-disc"></i> DRUMA (Pure Djembe)</span>
+          <span class="badge"><i class="bi bi-fire"></i> DRUMAZERA (Hybrid Ritual)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Featured 5-Track Audio Player -->
+    <section class="player-card">
+      <h2 style="margin-bottom: 1.25rem; font-size: 1.4rem;">
+        <i class="bi bi-vinyl-fill" style="color: var(--accent);"></i> Featured Transmissions
+      </h2>
+
+      <div class="now-playing">
+        <img id="active-cover" class="track-cover" src="https://images.unsplash.com/photo-1518609878373-06d740f60d8b?auto=format&fit=crop&w=300&q=80" alt="Track Cover" />
+        <div class="track-meta">
+          <h3 id="active-title">Select a Track</h3>
+          <p id="active-artist">MAZERA</p>
+          <audio id="mazera-audio" controls preload="none"></audio>
+        </div>
+      </div>
+
+      <ul class="playlist-list" id="playlist-container"></ul>
+    </section>
+  </main>
+
+  <script src="assets/theme.js"></script>
+  <script src="assets/nav.js"></script>
+  <script>
+    /**
+     * Featured MP3 Filenames following format: "TITLE-N - Artistes.mp3"
+     * Place your MP3s and matching "TITLE-N-Artistes.png" files inside assets/audio/
+     */
+    const FEATURED_FILES = [
+      "The KINGS Are DYING (2026) - MAZERA.mp3",
+      "Special Gifts (2023) - MAZERA.mp3",
+      "CIENT Message (IoN   Halloween 2026) - DRUMA.mp3",
+      "NDIGENDA OMWIGURU REQUIEM song (2023) - MAZERA.mp3",
+      "At Hotel Lavender (2024) - MAZERA.mp3"
+    ];
+
+    const AUDIO_DIR = "assets/audio/";
+    const DEFAULT_ART = "https://images.unsplash.com/photo-1518609878373-06d740f60d8b?auto=format&fit=crop&w=300&q=80";
+
+    const audioEl = document.getElementById("mazera-audio");
+    const activeCover = document.getElementById("active-cover");
+    const activeTitle = document.getElementById("active-title");
+    const activeArtist = document.getElementById("active-artist");
+    const playlistContainer = document.getElementById("playlist-container");
+
+    // Parse "TITLE-N - Artistes.mp3" -> { title, artist, mp3Path, pngPath }
+    function parseTrackFilename(filename) {
+      const base = filename.replace(/\.mp3$/i, "");
+      const parts = base.split(" - ");
+      const titlePart = (parts[0] || base).trim();
+      const artistPart = (parts[1] || "MAZERA").trim();
+      // Expected thumbnail format: TITLE-N-Artistes.png
+      const pngName = `${titlePart} - ${artistPart}.jpg`;
+
+      return {
+        raw: filename,
+        title: titlePart,
+        artist: artistPart,
+        mp3Url: AUDIO_DIR + encodeURIComponent(filename),
+        pngUrl: AUDIO_DIR + encodeURIComponent(pngName)
+      };
+    }
+
+    // Resolve thumbnail: Try TITLE-N-Artistes.png first, fallback to MP3 ID3 tag, then default
+    function resolveArtwork(track, imgElement) {
+      const tester = new Image();
+      tester.onload = () => {
+        imgElement.src = track.pngUrl;
+        if (imgElement.dataset.active === "true") activeCover.src = track.pngUrl;
+      };
+      tester.onerror = () => {
+        // Attempt reading ID3 tag from MP3 file if served over HTTP/HTTPS
+        if (window.jsmediatags && window.location.protocol.startsWith("http")) {
+          const fullUrl = new URL(track.mp3Url, window.location.href).href;
+          window.jsmediatags.read(fullUrl, {
+            onSuccess: (tag) => {
+              const pic = tag.tags.picture;
+              if (pic) {
+                let base64 = "";
+                for (let i = 0; i < pic.data.length; i++) {
+                  base64 += String.fromCharCode(pic.data[i]);
+                }
+                const dataUri = `data:${pic.format};base64,${window.btoa(base64)}`;
+                imgElement.src = dataUri;
+                if (imgElement.dataset.active === "true") activeCover.src = dataUri;
+              } else {
+                imgElement.src = DEFAULT_ART;
+              }
+            },
+            onError: () => {
+              imgElement.src = DEFAULT_ART;
+            }
+          });
+        } else {
+          imgElement.src = DEFAULT_ART;
+        }
+      };
+      tester.src = track.pngUrl;
+    }
+
+    const tracks = FEATURED_FILES.map(parseTrackFilename);
+
+    function loadTrack(index, autoplay = true) {
+      const track = tracks[index];
+      document.querySelectorAll(".playlist-item").forEach((el, idx) => {
+        el.classList.toggle("active", idx === index);
+        const thumb = el.querySelector("img");
+        if (thumb) thumb.dataset.active = idx === index ? "true" : "false";
+      });
+
+      activeTitle.textContent = track.title;
+      activeArtist.textContent = track.artist;
+      const currentThumb = document.querySelectorAll(".playlist-item img")[index];
+      activeCover.src = currentThumb ? currentThumb.src : DEFAULT_ART;
+
+      audioEl.src = track.mp3Url;
+      if (autoplay) {
+        audioEl.play().catch(() => {});
+      }
+    }
+
+    tracks.forEach((track, idx) => {
+      const li = document.createElement("li");
+      li.className = "playlist-item";
+      li.innerHTML = `
+        <div class="playlist-item-left">
+          <img class="playlist-item-thumb" src="${DEFAULT_ART}" alt="${track.title}" />
+          <div>
+            <strong>${track.title}</strong>
+            <div style="font-size: 0.82rem; color: var(--text-muted);">${track.artist}</div>
+          </div>
+        </div>
+        <i class="bi bi-play-circle-fill" style="font-size: 1.4rem; color: var(--accent);"></i>
+      `;
+      const thumbImg = li.querySelector("img");
+      resolveArtwork(track, thumbImg);
+
+      li.addEventListener("click", () => loadTrack(idx, true));
+      playlistContainer.appendChild(li);
+    });
+
+    // Load first track metadata without auto-playing on page arrival
+    if (tracks.length > 0) loadTrack(0, false);
+  </script>
+</body>
+</html>

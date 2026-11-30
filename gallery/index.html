@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gallery | MAZERA</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+	<link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicon_io/apple-touch-icon.png">
+	<link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon_io/favicon-32x32.png">
+	<link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon_io/favicon-16x16.png">
+	<link rel="manifest" href="/assets/images/favicon_io/site.webmanifest">
+</head>
+<body>
+
+  <header class="top-header">
+    <a href="../index.html" class="brand-logo">MAZERA<span>.</span></a>
+  </header>
+
+  <main class="container">
+    <h1 class="page-title">Gallery</h1>
+    <p class="page-subtitle">Visual artifacts from MAZERA, DRUMA, and DRUMAZERA.</p>
+
+    <div class="media-grid" id="gallery-grid"></div>
+  </main>
+
+  <script src="../assets/theme.js"></script>
+  <script src="../assets/nav.js"></script>
+  <script>
+    /**
+     * Growing list of featured images:
+     * Format: [Title, url_to_image, "description"]
+     * Supports local paths (e.g., "../assets/gallery/photo1.jpg") or full URLs.
+     */
+    const GALLERY_ITEMS = [
+      [
+        "The Yamaha Genesis (2021)",
+        "../assets/images/ideal-photo.jpg",
+                "Where it began in Kampala — forging melodic metal lines on keys. MAZERA's performances are rooted in the special instrumental known as a keyboard; essentially, a general-purpose computer in form of a piano. <br/><br/>The great thing about it all, is that the founder of the band (Joseph Willrich Lutalo) is an accomplished and passionate computer scientist. Thus, MAZERA promises to deliver <i>sometimes otherworldly</i> experiences in sound, that are repeatable, and definitely affectant.<br/><br/>At the moment, among things that one shall come to appreciate about a live MAZERA performance is the overwhelming repetoire of melodic metal styles that we bring forth, all performed live, and often, by a solo performer at a single instrument! "
+      ],
+      [
+        "A Pioneer of Ugandan Melodic Metal",
+        "../assets/images/promo-art-2.jpg",
+                "We aspire to define and promote <b>a signature sound and experience for Melodic Metal</b> made in Uganda. <br/><br/> It hasn't been easy doing so. First, despite there having been some few acts trying out metal in Uganda (bands like Ntinda's <i>Vale of Amonition</i>), and yet, their sound is especially rooted in guitars, multi-member productions, dealth/black metal, and generally lacks the universal attraction of aesthetic melody. MAZERA had to change all that, without any peers moreover, nor instructors in sight, from scratch! <br/><br/>The MAZERA menu often brings forth experiences of soothing lullabies ideal for babies, kids and mothers, speedy rock ideal for energetic juveniles and goths, cinematic soundscapes ideal for introspective minds and speeches, transformative soundtracks ideal for prayer or ceremonial magic, hippy, eclectic live techno and blues, as well as many things in-between."
+      ],
+      [
+        "DRUMAZERA Live Synthesis",
+        "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=800&q=80",
+                "Keyboards talking with African ritual drums in full metal resonance. That's the ideal we aspire towards.<br/><br/>Of course, since our humble beginnings in 2021, so much has happened as one might tell browsing the catalog, portfolio and curated materials at our online museum (see menu) but also our YouTube playlist.<br/><br/>It hasn't yet been easy to secure adequate sponsorship for this band, nor see MAZERA performing at big stages at BIG concerts around the country or beyond, however, our numerous home-based and community-based experimental concerts (currently close to 20+) since inception, have helped evolve the core band into a force which, once given the adequate audience, hardware and funding, would suddenly turn what might seem to some like a niche, into <b>a totally culture warping phenomena.</b>"
+      ]
+    ];
+
+    const grid = document.getElementById("gallery-grid");
+
+    GALLERY_ITEMS.forEach(([title, imageUrl, description]) => {
+      const card = document.createElement("article");
+      card.className = "media-card";
+      card.innerHTML = `
+        <img src="${imageUrl}" alt="${title}" loading="lazy" />
+        <div class="media-card-body">
+          <h3>${title}</h3>
+          <p style="color: var(--text-muted); font-size: 0.92rem;">${description}</p>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+  </script>
+</body>
+</html>
