@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mazera.nuchwezi.com/sitemap.xml
