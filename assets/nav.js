@@ -8,31 +8,31 @@ document.addEventListener("DOMContentLoaded", () => {
       <div class="radial-backdrop" id="radialBackdrop"></div>
       <ul class="radial-items">
         <li class="radial-item">
-          <a class="radial-link" href="${rootPrefix}index.html" title="Home">
+          <a class="radial-link" href="${rootPrefix}" title="Home">
             <i class="bi bi-house-door-fill"></i>
             <span class="nav-label">HOME</span>
           </a>
         </li>
         <li class="radial-item">
-          <a class="radial-link" href="${rootPrefix}contact/index.html" title="Contact">
+          <a class="radial-link" href="${rootPrefix}contact/" title="Contact">
             <i class="bi bi-envelope-paper-fill"></i>
             <span class="nav-label">CONTACT</span>
           </a>
         </li>
         <li class="radial-item">
-          <a class="radial-link" href="${rootPrefix}videos/index.html" title="Videos">
+          <a class="radial-link" href="${rootPrefix}videos/" title="Videos">
             <i class="bi bi-tv-fill"></i>
             <span class="nav-label">VIDEOS</span>
           </a>
         </li>
         <li class="radial-item">
-          <a class="radial-link" href="${rootPrefix}gallery/index.html" title="Gallery">
+          <a class="radial-link" href="${rootPrefix}gallery/" title="Gallery">
             <i class="bi bi-images"></i>
             <span class="nav-label">GALLERY</span>
           </a>
         </li>
         <li class="radial-item">
-          <a class="radial-link" href="${rootPrefix}concerts/index.html" title="Concerts">
+          <a class="radial-link" href="${rootPrefix}concerts/" title="Concerts">
             <i class="bi bi-mic-fill"></i>
             <span class="nav-label">CONCERTS</span>
           </a>
